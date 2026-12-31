@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loan approval predictor</title>
+    <meta name="description" content="Fill in a loan application and see what a model trained on 614 past decisions would say, and why." />
+    <meta name="theme-color" content="#d9e6dc" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Would the bank say yes?</h1>
+      <p>Fill in the form. A model that learned from 614 past decisions answers straight away and tells you why.</p>
+    </header>
+
+    <main>
+      <form>
+        <h2>Loan application</h2>
+        <fieldset class="wide">
+          <legend>Credit history</legend>
+          <label><input type="radio" name="credit" value="good" checked /><span>Good</span></label>
+          <label><input type="radio" name="credit" value="unknown" /><span>Not known</span></label>
+          <label><input type="radio" name="credit" value="bad" /><span>Bad</span></label>
+        </fieldset>
+        <label class="field">Household income a month
+          <input name="income" type="number" inputmode="numeric" min="500" max="100000" step="any" value="5400" required />
+        </label>
+        <label class="field">Loan, in thousands
+          <input name="loan" type="number" inputmode="numeric" min="5" max="1000" step="any" value="130" required />
+        </label>
+        <label class="field">Paid back in
+          <select name="months">
+            <option value="60">5 years</option>
+            <option value="120">10 years</option>
+            <option value="180">15 years</option>
+            <option value="240">20 years</option>
+            <option value="360" selected>30 years</option>
+            <option value="480">40 years</option>
+          </select>
+        </label>
+        <label class="field">Property in the
+          <select name="area">
+            <option value="Urban">city</option>
+            <option value="Semiurban" selected>suburb</option>
+            <option value="Rural">country</option>
+          </select>
+        </label>
+        <label class="field">Education
+          <select name="education">
+            <option value="Graduate">Graduate</option>
+            <option value="Not Graduate">Not a graduate</option>
+          </select>
+        </label>
+        <label class="field">Dependents
+          <select name="dependents">
+            <option>0</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3+</option>
+          </select>
+        </label>
+        <label class="field">Self-employed
+          <select name="selfEmployed">
+            <option>No</option>
+            <option>Yes</option>
+          </select>
+        </label>
+      </form>
+
+      <section class="answer">
+        <div class="verdict" role="status">
+          <p class="stamp"></p>
+          <p class="chance"><strong></strong> chance of approval</p>
+        </div>
+        <h2>What moved the answer</h2>
+        <p class="hint">Compared with the average application.</p>
+        <ul class="reasons"></ul>
+      </section>
+    </main>
+
+    <section class="past">
+      <h2>One question decided almost everything</h2>
+      <p class="lead">Each square is a past application, sorted by credit history. The filled ones were approved.</p>
+      <div class="groups"></div>
+      <p class="finding"></p>
+    </section>
+
+    <section class="notes">
+      <div>
+        <h2>How good is it?</h2>
+        <p class="scores"></p>
+      </div>
+      <div>
+        <h2>What it doesn't know</h2>
+        <p>The data also lists gender and marital status. The model never sees them: they shouldn't decide who gets a loan, and leaving them out didn't make it any less accurate.</p>
+        <p>This is a study project on a small public dataset, not a real bank's rules. Please don't use it for a real decision.</p>
+        <p><a href="https://github.com/Aspect022/Loan_Approval_predictor">See the code and the data</a></p>
+      </div>
+    </section>
+  </body>
+</html>

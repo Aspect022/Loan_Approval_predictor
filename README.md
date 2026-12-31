@@ -1,108 +1,49 @@
+# Loan approval predictor
 
----
+Fill in a loan application and see what a model trained on 614 past decisions would say, and why. Everything runs in the browser.
 
-# 🏦 Loan Approval Prediction using Machine Learning
+**[Try it here](https://aspect022.github.io/Loan_Approval_predictor/)**
 
-This is a simple classification project to predict whether a loan application will be approved or not, based on applicant details like income, dependents, education, employment status, property area, and more. The project uses a publicly available dataset and implements a Logistic Regression model.
+![A loan application form next to a stamp that says Likely yes, 87% chance of approval](docs/loan.webp)
 
----
+## What it shows
 
-## 📊 Dataset Description
+| Rule | Right |
+| --- | --- |
+| Always say yes | 69% |
+| Yes, unless the credit history is bad | 81% |
+| Logistic regression with every answer on the form | 81% |
 
-The dataset contains the following columns:
+The credit history decides almost everything: 80% of applicants with a good one were approved, and 8% of those with a bad one. Income, education and the rest add next to nothing on this dataset.
 
-| Column Name        | Description                                                   |
-|:-----------------:|:--------------------------------------------------------------|
-| Loan_ID            | Unique identifier for each loan application                   |
-| Gender             | Applicant's gender                                            |
-| Married            | Marital status                                                |
-| Dependents         | Number of dependents (0, 1, 2, 3+)                            |
-| Education          | Applicant's education level (Graduate / Not Graduate)         |
-| Self_Employed      | Employment status                                             |
-| ApplicantIncome    | Applicant's income                                            |
-| CoapplicantIncome  | Co-applicant's income                                         |
-| LoanAmount         | Loan amount applied for                                       |
-| Loan_Amount_Term   | Term of loan in months                                        |
-| Credit_History     | Applicant's credit history (1.0 = good, 0.0 = bad)            |
-| Property_Area      | Type of property area (Urban / Semiurban / Rural)             |
-| Loan_Status        | Loan approval status (Y = Approved, N = Rejected) *(Target)*  |
+The model's score is the average over 50 test sets it wasn't trained on (5 folds, repeated 10 times), give or take 2 points.
 
----
+Gender and marital status are in the data too. The model doesn't use them, because they shouldn't decide who gets a loan, and leaving them out didn't make it any less accurate.
 
-## 📝 Project Workflow
+## How it works
 
-1. **Data Loading**
-2. **Data Cleaning**
-   - Handle missing values
-   - Replace categorical anomalies (e.g., '3+' in Dependents)
-3. **Data Encoding**
-   - Label Encoding for categorical variables
-4. **Train-Test Split**
-5. **Model Training**
-   - Logistic Regression
-6. **Model Evaluation**
-   - Accuracy Score
-   - Confusion Matrix
+1. [`train.py`](train.py) cleans the data, trains the model, tests it and saves its weights to `web/model.json`.
+2. [`web/model.js`](web/model.js) uses those weights to work out the chance in the browser, and how far each answer moved it.
+3. The [tests](test/model.test.js) check that the website gives the same answers as Python.
 
----
+[`notebook/main.ipynb`](notebook/main.ipynb) has the first version of the project, a random forest that is right 77% of the time on a single test set.
 
-## 📌 Dependencies
+## Run it
 
-- Python 3.x
-- Pandas
-- NumPy
-- Scikit-learn
-- Jupyter Notebook (optional for running locally)
+```bash
+pip install -r requirements.txt
+python train.py
 
----
+node --test
+python -m http.server -d web
+```
 
-## 🚀 How to Run
+Then open http://localhost:8000. The website is a static folder, so it also works on Vercel with `web` as the root directory.
 
-1. Clone this repository:
+## Data
 
-   ```bash
-   git clone https://github.com/Aspect022/Loan_Approval_predictor.git
-   cd Loan_Approval_predictor
+614 applications with a decision and 367 without, from the public Loan Prediction practice dataset. It's small and says nothing about where it came from, so this is a study project, not something to base a real decision on.
 
+## License
 
-2. Install the required libraries:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. Run the notebook or Python file:
-
-   ```bash
-   jupyter notebook Loan_Approval_Prediction.ipynb
-   ```
-
----
-
-## 📊 Results
-
-Achieved an accuracy of **90%** using Logistic Regression. 
-
----
-
-## 📚 Future Work
-
-* Implement other classification models (Decision Tree, Random Forest, XGBoost)
-* Perform hyperparameter tuning
-* Deploy the model using Flask or FastAPI
-* Integrate with a frontend interface
-
----
-
-## 🧑‍💻 Author
-
-* **Jayesh RL**
-* [LinkedIn](https://www.linkedin.com/in/jayesh-rl/) 
-* [GitHub](https://github.com/Aspect022)
-
----
-
-## 📜 License
-
-This project is licensed under the [MIT License](LICENSE).
-
+[MIT](LICENSE)

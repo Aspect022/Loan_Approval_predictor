@@ -1,0 +1,8 @@
+numpy>=2
+pandas>=2.2
+scikit-learn>=1.6
+
+# For the notebook
+jupyter
+matplotlib
+seaborn

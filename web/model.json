@@ -1,0 +1,62 @@
+{
+  "intercept": 0.492208,
+  "weights": {
+    "credit=good": 1.318051,
+    "credit=unknown": 1.120429,
+    "credit=bad": -2.538692,
+    "area=Semiurban": 0.502786,
+    "area=Urban": -0.170704,
+    "area=Rural": -0.390768,
+    "education=Graduate": 0.167373,
+    "education=Not Graduate": -0.167373,
+    "dependents=0": -0.085053,
+    "dependents=1": -0.341549,
+    "dependents=2": 0.435113,
+    "dependents=3+": 0.106912,
+    "selfEmployed=No": 0.020437,
+    "selfEmployed=Yes": -0.020437,
+    "income": 0.114998,
+    "loan": -0.295997,
+    "months": -0.012701
+  },
+  "averages": {
+    "credit=good": 0.773616,
+    "credit=unknown": 0.081433,
+    "credit=bad": 0.144951,
+    "area=Semiurban": 0.379479,
+    "area=Urban": 0.32899,
+    "area=Rural": 0.291531,
+    "education=Graduate": 0.781759,
+    "education=Not Graduate": 0.218241,
+    "dependents=0": 0.586319,
+    "dependents=1": 0.166124,
+    "dependents=2": 0.164495,
+    "dependents=3+": 0.083062,
+    "selfEmployed=No": 0.86645,
+    "selfEmployed=Yes": 0.13355,
+    "income": 8.669414,
+    "loan": 4.85725,
+    "months": 5.803234
+  },
+  "past": {
+    "bad": {
+      "approved": 7,
+      "all": 89
+    },
+    "good": {
+      "approved": 378,
+      "all": 475
+    },
+    "unknown": {
+      "approved": 37,
+      "all": 50
+    }
+  },
+  "scores": {
+    "accuracy": 0.809,
+    "spread": 0.022,
+    "auc": 0.739,
+    "alwaysYes": 0.687,
+    "creditOnly": 0.809
+  }
+}

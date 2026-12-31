@@ -1,0 +1,368 @@
+@font-face { font-family: "Public Sans"; font-weight: 400; src: url("./fonts/public-sans-latin-400-normal.woff2"); font-display: swap; }
+@font-face { font-family: "Public Sans"; font-weight: 700; src: url("./fonts/public-sans-latin-700-normal.woff2"); font-display: swap; }
+@font-face { font-family: "Courier Prime"; font-weight: 400; src: url("./fonts/courier-prime-latin-400-normal.woff2"); font-display: swap; }
+@font-face { font-family: "Courier Prime"; font-weight: 700; src: url("./fonts/courier-prime-latin-700-normal.woff2"); font-display: swap; }
+
+:root {
+  --desk: #d9e6dc;
+  --paper: #fffdf6;
+  --ink: #17352c;
+  --soft: #4c665c;
+  --line: #a9c1b2;
+  --yes: #1c7a4b;
+  --no: #b5342a;
+  --stamp: var(--yes);
+}
+
+.no {
+  --stamp: var(--no);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  color: var(--ink);
+  background: var(--desk);
+  font: 400 17px/1.5 "Public Sans", sans-serif;
+}
+
+header,
+main,
+.past,
+.notes {
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+header {
+  padding-top: 52px;
+}
+
+h1 {
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+header p {
+  max-width: 56ch;
+  margin-top: 14px;
+  font-size: 19px;
+}
+
+h2 {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
+  margin-top: 40px;
+}
+
+/* The form, printed on paper and filled in with a typewriter */
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 24px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: 7px 7px 0 #c3d5c8;
+}
+
+form h2,
+.wide {
+  grid-column: 1 / -1;
+}
+
+form h2 {
+  padding-bottom: 14px;
+  border-bottom: 3px double var(--ink);
+}
+
+fieldset {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0 0 6px;
+}
+
+legend,
+.field {
+  font-size: 15px;
+}
+
+fieldset label {
+  position: relative;
+  margin-left: -1px;
+}
+
+fieldset input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+fieldset span {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  border: 1px solid var(--ink);
+  font: 400 18px "Courier Prime", monospace;
+}
+
+fieldset :checked + span {
+  color: var(--paper);
+  background: var(--ink);
+  font-weight: 700;
+}
+
+fieldset :focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.field :is(input, select) {
+  width: 100%;
+  height: 46px;
+  padding: 4px 2px 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  color: inherit;
+  background: none;
+  font: 700 20px "Courier Prime", monospace;
+}
+
+.field :invalid {
+  border-bottom: 3px solid var(--no);
+}
+
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 32px;
+  min-height: 132px;
+  margin-bottom: 28px;
+}
+
+.stamp {
+  padding: 12px 20px 8px;
+  border: 5px double var(--stamp);
+  border-radius: 8px;
+  color: var(--stamp);
+  font: 700 clamp(30px, 3.4vw, 42px) / 1 "Courier Prime", monospace;
+  rotate: -5deg;
+}
+
+.chance strong {
+  display: block;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  color: var(--soft);
+}
+
+.reasons {
+  margin-top: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.reasons li {
+  display: grid;
+  grid-template-columns: 11.2em 1fr 8.6em;
+  align-items: center;
+  gap: 14px;
+  min-height: 40px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.bar {
+  position: relative;
+  height: 14px;
+  background: linear-gradient(var(--ink) 0 0) center / 1px 100% no-repeat;
+}
+
+.bar i {
+  position: absolute;
+  inset-block: 0;
+  background: var(--yes);
+  transition: width 0.2s;
+}
+
+.against .bar i {
+  background: var(--no);
+}
+
+.past {
+  margin-top: 88px;
+}
+
+.lead {
+  margin: 8px 0 24px;
+}
+
+.groups {
+  display: flex;
+  gap: 32px;
+}
+
+figure {
+  flex-basis: 150px;
+  min-width: 0;
+  padding-top: 12px;
+  border-top: 5px solid transparent;
+}
+
+figure.yours {
+  border-color: var(--ink);
+}
+
+figcaption {
+  display: grid;
+  min-height: 62px;
+}
+
+.squares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.squares i {
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--no);
+}
+
+.squares .yes {
+  border-color: var(--yes);
+  background: var(--yes);
+}
+
+.finding {
+  max-width: 62ch;
+  margin-top: 28px;
+  font-size: 19px;
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  margin-top: 72px;
+  padding-bottom: 80px;
+}
+
+.notes p {
+  margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+  main,
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+}
+
+@media (max-width: 560px) {
+  header {
+    padding-top: 32px;
+  }
+
+  header,
+  main,
+  .past,
+  .notes {
+    padding-inline: 18px;
+  }
+
+  main {
+    margin-top: 26px;
+  }
+
+  form {
+    gap: 18px 16px;
+    padding: 22px 18px;
+  }
+
+  fieldset span {
+    font-size: 16px;
+  }
+
+  .reasons li {
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    padding: 8px 0;
+  }
+
+  .bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .groups {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  figure {
+    flex-basis: auto;
+  }
+
+  .squares i {
+    width: 12px;
+    height: 12px;
+    gap: 3px;
+  }
+
+  figcaption {
+    min-height: 0;
+    margin-bottom: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar i {
+    transition: none;
+  }
+}
