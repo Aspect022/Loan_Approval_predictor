@@ -61,8 +61,8 @@ The dataset contains the following columns:
 1. Clone this repository:
 
    ```bash
-   git clone https://github.com/your-username/loan-approval-prediction.git
-   cd loan-approval-prediction
+   git clone https://github.com/Aspect022/Loan_Approval_predictor.git
+   cd Loan_Approval_predictor
 
 
 2. Install the required libraries:
@@ -97,8 +97,8 @@ Achieved an accuracy of **90%** using Logistic Regression.
 ## 🧑‍💻 Author
 
 * **Jayesh RL**
-* [LinkedIn]([https://www.linkedin.com](https://www.linkedin.com/in/jayesh-rl-748059291/)) 
-* [GitHub]([https://github.com/your-username](https://github.com/Aspect022))
+* [LinkedIn](https://www.linkedin.com/in/jayesh-rl/) 
+* [GitHub](https://github.com/Aspect022)
 
 ---
 
