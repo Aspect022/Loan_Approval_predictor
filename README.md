@@ -4,6 +4,8 @@ Fill in a loan application and see what a model trained on 614 past decisions wo
 
 **[Try it here](https://aspect022.github.io/Loan_Approval_predictor/)**
 
+[![Watch the demo](docs/cover.webp)](https://github.com/Aspect022/Loan_Approval_predictor/releases/tag/demo-video)
+
 ![A loan application form next to a stamp that says Likely yes, 87% chance of approval](docs/loan.webp)
 
 ## What it shows
